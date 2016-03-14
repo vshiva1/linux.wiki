@@ -39,8 +39,11 @@ This will monitor the local_bytes event of the PID1 and report once every 1000ms
 * To monitor a group of PIDs.
 
 $echo PID1 > /sys/fs/cgroup/perf_event/g1/tasks
+
 $echo PID2 > /sys/fs/cgroup/perf_event/g1/tasks
+
 $echo PID3 > /sys/fs/cgroup/perf_event/g1/tasks
+
 $echo PID4 > /sys/fs/cgroup/perf_event/g1/tasks
 
 $perf stat -I 1000 -e intel_cqm_llc/local_bytes/ -G g1
