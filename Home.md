@@ -22,21 +22,21 @@ scheduling.
 
 Sample Usage:
 
-1.  To list all the mbm events.
+* To list all the mbm events.
 
 $perf stat list | grep -i cqm 
 intel_cqm_llc/local_bytes
 intel_cqm_llc/local_bytes
 intel_cqm_llc/llc_occupancy - this is the cache quality of service monitoring event.
 
-2.  To monitor a PID PID1.
+* To monitor a PID PID1.
 
 perf stat -I 1000 -e intel_cqm_llc/local_bytes/ -p PID1
 
 This will monitor the local_bytes event of the PID1 and report once every 1000ms
 
 
-3.  To monitor a group of PIDs.
+* To monitor a group of PIDs.
 
 $echo PID1 > /sys/fs/cgroup/perf_event/g1/tasks
 $echo PID2 > /sys/fs/cgroup/perf_event/g1/tasks
