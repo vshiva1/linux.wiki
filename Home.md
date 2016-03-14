@@ -1,4 +1,5 @@
-Memory bandwidth monitoring(MBM) usage:
+# Memory bandwidth monitoring(MBM) usage:
+
 MBM provides OS/VMM a way to monitor
 bandwidth from one level of cache to another. The current patches
 support L3 external bandwidth monitoring. It supports both 'local
@@ -8,6 +9,7 @@ on the socket and total b/w measures the total system bandwidth.
     
 Extending the cache quality of service monitoring(CQM) we add two more
 events to the perf infrastructure:
+
 intel_cqm_llc/local_bytes - bytes sent through local socket memory controller
 intel_cqm_llc/total_bytes - total L3 external bytes sent
     
