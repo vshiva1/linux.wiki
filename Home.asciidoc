@@ -3,6 +3,8 @@
 
 ## Memory bandwidth monitoring(MBM) usage:
 
+Patch status : upstream from 4.6-rc1
+
 MBM provides OS/VMM a way to monitor
 bandwidth from one level of cache to another. The current patches
 support L3 external bandwidth monitoring. It supports both 'local
