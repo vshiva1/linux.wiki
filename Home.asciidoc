@@ -48,10 +48,15 @@ $echo PID3 > /sys/fs/cgroup/perf_event/g1/tasks
 
 $echo PID4 > /sys/fs/cgroup/perf_event/g1/tasks
 
-$perf stat -I 1000 -e intel_cqm_llc/local_bytes/ -G g1
+* To monitor cgroup.
 
+You can also monitor cgroups which have a bunch of PIDs in them. Typical use can for this could be VMs or tasks belonging to a particular benchmark. Cgroup can be directly given as input.
 
+$perf stat -I 1000 -e intel_cqm_llc/local_bytes/ -a -G g1.
 
+This monitors a cgroup /sys/fs/perf_cgroup/g1. In order to use the cgroup, perf_cgroup needs to be mounted if its not already mounted which can be done by
 
+$mount -t cgroup perf_event -o perf_event /sys/fs/cgroup/perf_event
 
-
+Add tasks to the cgroup- 
+$echo PID1 > /sys/fs/cgroup/perf_event/p1/tasks (these are taskIDs)
