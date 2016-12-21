@@ -1,9 +1,12 @@
 # Patches usage
 
 
-## Memory bandwidth monitoring(MBM) usage:
+## Memory bandwidth monitoring(MBM) and CQM (Cache quality monitoring)usage:
 
-Patch status : upstream from 4.6-rc1
+Patch status : upstream from 4.6(MBM). upstream from 4.1 (CQM)
+
+CQM provides OS/VMM a way to monitor llc occupancy. It measures the
+amount of L3 cache fills per task or cgroup
 
 MBM provides OS/VMM a way to monitor
 bandwidth from one level of cache to another. The current patches
