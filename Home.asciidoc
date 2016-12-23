@@ -63,3 +63,24 @@ $mount -t cgroup perf_event -o perf_event /sys/fs/cgroup/perf_event
 
 Add tasks to the cgroup- 
 $echo PID1 > /sys/fs/cgroup/perf_event/p1/tasks (these are taskIDs)
+
+#Compiling kernel
+
+Get the build environment :
+sudo apt-get build-dep linux-image-$(uname -r)
+sometimes the ssl is not installed :
+sudo apt-get install libssl-dev
+
+now the build environment is ready.
+
+copy the .config from current install machine /boot/config-'uname- -r'..
+
+$ yes "" | make oldconfig // to choose yes for all the oldconfig
+questions. this configures the config to answer all questions from the
+new kernel.
+
+$ make -jX (X is number of CPUs)
+$ make modules_install
+
+Check if the new kernel is first boot option (menu entry in grub)
+$ vim /boot/config/grub/grub.cfg
