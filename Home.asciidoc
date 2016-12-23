@@ -64,7 +64,7 @@ $mount -t cgroup perf_event -o perf_event /sys/fs/cgroup/perf_event
 Add tasks to the cgroup- 
 $echo PID1 > /sys/fs/cgroup/perf_event/p1/tasks (these are taskIDs)
 
-#Compiling kernel
+## Compiling kernel
 
 Get the build environment :
 sudo apt-get build-dep linux-image-$(uname -r)
