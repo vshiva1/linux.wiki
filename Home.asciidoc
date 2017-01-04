@@ -88,3 +88,11 @@ $ make modules_install
 
 Check if the new kernel is first boot option (menu entry in grub)
 $ vim /boot/config/grub/grub.cfg
+
+After the kernel is compiled and booted, you would need to use the perf from the same kernel. One way to do it is by compiling the perf in the same kernel and executing the perf.
+
+$make -C tools/perf/
+$./tools/perf/perf list | grep cqm
+
+
+
