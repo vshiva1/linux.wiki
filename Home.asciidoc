@@ -1,98 +1,14 @@
-# Patches usage
+all_rdt_upstream : These contain the cache quality monitoring, memory monitoring, memory allocation, memory allocation with software controller patches : all based on the new rdt resctrl fs.
 
+There were different versions that were sent to lkml. perf based cqm/mbm - then google perf based cqm, then eventually resctrl based cqm/mbm which are now upstream (as of 4.18). same with cat/cdp , first we had a cgroup based one but later changed to resctrl based interface
 
-## Memory bandwidth monitoring(MBM) and CQM (Cache quality monitoring)usage:
+cat_out_of tree patches - these were the cache allocaiton patches that were sent to lkml based on cgroup interface and this remained as oo tree and were used by some datacenters/academically but was not upstream
 
-Patch status : upstream from 4.6(MBM). upstream from 4.1 (CQM)
+cdp : same oo tree patches for cdp based on the cgroup interface.
 
-CQM provides OS/VMM a way to monitor llc occupancy. It measures the
-amount of L3 cache fills per task or cgroup
+there were other patches which tried to improve the recycling in cqm, some patches based on google version of the  perf based cqm patches. 
 
-MBM provides OS/VMM a way to monitor
-bandwidth from one level of cache to another. The current patches
-support L3 external bandwidth monitoring. It supports both 'local
-bandwidth' and 'total bandwidth' monitoring for the socket. Local
-bandwidth measures the amount of data sent through the memory controller
-on the socket and total b/w measures the total system bandwidth.
-    
-Extending the cache quality of service monitoring(CQM) we add two more
-events to the perf infrastructure:
-
-intel_cqm_llc/local_bytes - bytes sent through local socket memory controller
-intel_cqm_llc/total_bytes - total L3 external bytes sent
-    
-The tasks are associated with a Resouce Monitoring ID(RMID) just like in
-cqm and OS uses a MSR write to indicate the RMID of the task during
-scheduling.
-
-Sample Usage:
-
-* To list all the mbm events.
-
-$perf stat list | grep -i cqm 
-intel_cqm_llc/local_bytes
-intel_cqm_llc/local_bytes
-intel_cqm_llc/llc_occupancy - this is the cache quality of service monitoring event.
-
-* To monitor a PID PID1.
-
-perf stat -I 1000 -e intel_cqm_llc/local_bytes/ -p PID1
-
-This will monitor the local_bytes event of the PID1 and report once every 1000ms
-
-
-* To monitor a group of PIDs.
-
-$echo PID1 > /sys/fs/cgroup/perf_event/g1/tasks
-
-$echo PID2 > /sys/fs/cgroup/perf_event/g1/tasks
-
-$echo PID3 > /sys/fs/cgroup/perf_event/g1/tasks
-
-$echo PID4 > /sys/fs/cgroup/perf_event/g1/tasks
-
-* To monitor cgroup.
-
-You can also monitor cgroups which have a bunch of PIDs in them. Typical use can for this could be VMs or tasks belonging to a particular benchmark. Cgroup can be directly given as input.
-
-$perf stat -I 1000 -e intel_cqm_llc/local_bytes/ -a -G g1.
-
-This monitors a cgroup /sys/fs/perf_cgroup/g1. In order to use the cgroup, perf_cgroup needs to be mounted if its not already mounted which can be done by
-
-$mount -t cgroup perf_event -o perf_event /sys/fs/cgroup/perf_event
-
-Add tasks to the cgroup- 
-$echo PID1 > /sys/fs/cgroup/perf_event/p1/tasks (these are taskIDs)
-
-## Compiling kernel
-
-Get the build environment :
-
-$sudo apt-get build-dep linux-image-$(uname -r)
-
-sometimes the ssl is not installed :
-
-$sudo apt-get install libssl-dev
-
-now the build environment is ready.
-
-copy the .config from current install machine /boot/config-'uname- -r'..
-
-$ yes "" | make oldconfig // to choose yes for all the oldconfig
-questions. this configures the config to answer all questions from the
-new kernel.
-
-$ make -jX (X is number of CPUs)
-
-$ make modules_install
-
-Check if the new kernel is first boot option (menu entry in grub)
-$ vim /boot/config/grub/grub.cfg
-
-After the kernel is compiled and booted, you would need to use the perf from the same kernel. One way to do it is by compiling the perf in the same kernel and executing the perf.
-
-$make -C tools/perf/
-$./tools/perf/perf list | grep cqm
+All the usage documentaion is well documented at : https://www.kernel.org/doc/Documentation/x86/intel_rdt_ui.txt
 
 
 
